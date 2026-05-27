@@ -1,0 +1,384 @@
+
+html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOSMO-VAPE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#050505;
+color:white;
+padding:20px;
+}
+
+/* LOGO */
+
+.logo{
+text-align:center;
+margin-top:40px;
+margin-bottom:50px;
+}
+
+.logo h1{
+font-size:60px;
+color:#00d26a;
+}
+
+.logo p{
+color:#888;
+margin-top:10px;
+font-size:20px;
+}
+
+/* ZAKŁADKI */
+
+.tabs{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.tab{
+padding:16px 35px;
+background:#1f1f1f;
+border:none;
+color:white;
+border-radius:14px;
+font-size:20px;
+cursor:pointer;
+}
+
+.active-tab{
+background:#00c853;
+box-shadow:0 0 20px #00c853;
+}
+
+.section{
+display:none;
+}
+
+.active-section{
+display:block;
+}
+
+/* PRODUKT */
+
+.product{
+background:#111827;
+border-radius:18px;
+margin-bottom:20px;
+overflow:hidden;
+border:1px solid #1f2937;
+}
+
+.product-top{
+padding:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+}
+
+.product-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.product-name{
+font-size:24px;
+font-weight:bold;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#00d26a;
+}
+
+.flavors{
+display:none;
+padding:20px;
+border-top:1px solid #1f2937;
+}
+
+.flavor{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:14px;
+font-size:20px;
+}
+
+.available{
+color:#00d26a;
+font-size:24px;
+font-weight:bold;
+}
+
+/* BUTTON */
+
+.buy-btn{
+display:block;
+width:100%;
+padding:18px;
+background:#00c853;
+color:white;
+text-align:center;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+border:none;
+cursor:pointer;
+}
+
+.buy-btn:hover{
+opacity:0.9;
+}
+
+/* KONTAKT */
+
+.contact{
+margin-top:60px;
+text-align:center;
+color:#777;
+font-size:18px;
+}
+
+.contact a{
+color:#00c853;
+text-decoration:none;
+}
+
+@media(max-width:700px){
+
+.logo h1{
+font-size:42px;
+}
+
+.product-name,
+.price,
+.flavor{
+font-size:18px;
+}
+
+.tab{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGO -->
+
+<div class="logo">
+<h1>KOSMOVAPE</h1>
+<p>OFICJALNY KATALOG</p>
+</div>
+
+<!-- ZAKŁADKI -->
+
+<div class="tabs">
+
+<button class="tab active-tab" onclick="showSection('vapes', this)">
+Vape'y
+</button>
+
+<button class="tab" onclick="showSection('liquids', this)">
+Liquidy
+</button>
+
+<button class="tab" onclick="showSection('devices', this)">
+Urządzenia
+</button>
+
+</div>
+
+<!-- VAPES -->
+
+<div id="vapes" class="section active-section">
+
+<div class="product">
+
+<div class="product-top" onclick="toggleFlavors(this)">
+
+<div class="product-left">
+<div>⌄</div>
+
+<div class="product-name">
+Elfworld 30ml / 50mg
+</div>
+
+</div>
+
+<div class="price">
+49,99 zł
+</div>
+
+</div>
+
+<div class="flavors">
+
+<div class="flavor">
+<span class="available">|||</span>
+Blue Razz Ice
+</div>
+
+<div class="flavor">
+<span class="available">|||</span>
+Kiwi Passion Fruit
+</div>
+
+<div class="flavor">
+<span class="available">|||</span>
+Cola Ice
+</div>
+
+<a class="buy-btn" href="https://t.me/twojtelegram" target="_blank">
+Zamów
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LIQUIDY -->
+
+<div id="liquids" class="section">
+
+<div class="product">
+
+<div class="product-top" onclick="toggleFlavors(this)">
+
+<div class="product-left">
+<div>⌄</div>
+
+<div class="product-name">
+Al Fakher 30ml / 30mg
+</div>
+
+</div>
+
+<div class="price">
+54,99 zł
+</div>
+
+</div>
+
+<div class="flavors">
+
+<div class="flavor">
+<span class="available">|||</span>
+Mint Chill
+</div>
+
+<div class="flavor">
+<span class="available">|||</span>
+Cherry Ice
+</div>
+
+<a class="buy-btn" href="https://instagram.com/twojprofil" target="_blank">
+Kup na Instagramie
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- URZĄDZENIA -->
+
+<div id="devices" class="section">
+
+<div class="product">
+
+<div class="product-top">
+
+<div class="product-name">
+OXVA XLIM PRO
+</div>
+
+<div class="price">
+149,99 zł
+</div>
+
+</div>
+
+<a class="buy-btn" href="https://discord.gg/twojlink" target="_blank">
+Kup teraz
+</a>
+
+</div>
+
+</div>
+
+<!-- KONTAKT -->
+
+<div class="contact">
+
+<p>
+Instagram:
+<a href="https://instagram.com/twojprofil" target="_blank">
+@twojprofil
+</a>
+</p>
+
+</div>
+
+<script>
+
+function showSection(sectionId, button){
+
+let sections = document.querySelectorAll('.section');
+sections.forEach(section=>{
+section.classList.remove('active-section');
+});
+
+let tabs = document.querySelectorAll('.tab');
+tabs.forEach(tab=>{
+tab.classList.remove('active-tab');
+});
+
+button.classList.add('active-tab');
+
+document.getElementById(sectionId)
+.classList.add('active-section');
+
+}
+
+function toggleFlavors(element){
+
+let flavors = element.nextElementSibling;
+
+if(flavors.style.display === 'block'){
+flavors.style.display = 'none';
+}
+else{
+flavors.style.display = 'block';
+}
+
+}
+
+</script>
+
+</body>
+</html>
